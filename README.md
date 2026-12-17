@@ -21,6 +21,14 @@ Rscript --vanilla run.R --matrix examples/abundance.tsv --samples examples/sampl
 
 The example includes paired and unpaired comparisons, missing values, a decoy row and synthetic gene sets. Open `results/demo/summary.tsv` for the counts and `results/demo/contrasts/treatment_vs_control/volcano.pdf` for the paired comparison. Each run needs a new output directory. Use `Rscript --vanilla run.R --help` to see the options.
 
+### Real DIA-NN example
+
+The [real data example](examples/real-dia-nn/) contains 200 measured human protein groups from a DIA-NN abundance export, with six samples arranged in three matched pairs. Run it from the repository root.
+
+```sh
+Rscript --vanilla run.R --matrix examples/real-dia-nn/abundance.tsv --samples examples/real-dia-nn/samples.tsv --contrasts examples/real-dia-nn/contrasts.tsv --out results/real-dia-nn
+```
+
 ## Run your own data
 
 ```sh

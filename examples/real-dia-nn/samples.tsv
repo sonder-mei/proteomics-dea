@@ -1,0 +1,7 @@
+sample	group	matrix_column	pair
+control_1	control	control_1	pair_1
+control_2	control	control_2	pair_2
+control_3	control	control_3	pair_3
+treatment_1	treatment	treatment_1	pair_1
+treatment_2	treatment	treatment_2	pair_2
+treatment_3	treatment	treatment_3	pair_3
