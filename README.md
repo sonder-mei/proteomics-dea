@@ -2,7 +2,7 @@
 
 An R command-line workflow for downstream analysis of protein- or gene-group abundance matrices. It accepts DIA-NN `pg_matrix` or `gg_matrix` exports, wide tab-delimited Spectronaut exports, and other wide abundance tables. Sample metadata and contrast definitions determine how each comparison is fitted.
 
-适用于定量蛋白质组学的下游分析，包含样本质控、配对或非配对差异分析、火山图及可选的 GO 或通路富集。
+The workflow includes sample quality control, paired and unpaired differential abundance analysis, volcano plots, and optional GO or pathway enrichment.
 
 ## Quick start
 
