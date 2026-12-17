@@ -110,7 +110,7 @@ write_run <- function(stage, config, input, data, samples, contrasts, terms) {
   paths <- unlist(config[c("matrix", "samples", "contrasts", "term_map")], use.names = TRUE)
   write_tsv(data.frame(input = names(paths), file = basename(paths), md5 = unname(tools::md5sum(paths))),
             file.path(stage, "input_checksums.tsv"))
-  settings <- c(config[c("scale", "normalization", "alpha", "min_log2fc", "min_term_size")],
+  settings <- c(config[c("scale", "normalization", "alpha", "min_log2fc", "min_term_size", "go_db", "go_keytype")],
                 input[c("id_column", "gene_column", "accession_column")])
   write_tsv(data.frame(setting = names(settings), value = vapply(settings, paste, character(1), collapse = "")),
             file.path(stage, "settings.tsv"))

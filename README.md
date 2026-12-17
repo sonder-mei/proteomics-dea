@@ -40,6 +40,22 @@ Each group in an unpaired comparison needs at least two biological samples. A pa
 
 DIA-NN protein groups and gene groups represent different measurement units. Select the matrix that matches the question and keep its original identifiers. For already normalized DIA-NN abundances, use the default `--normalization none`. `--normalization median-common` performs optional log-scale median centering using features observed in every sample. `--scale log2` accepts an already log2-transformed matrix.
 
+## GO enrichment directly from R packages
+
+Install `GO.db` and the Bioconductor organism annotation package once. For human data use `org.Hs.eg.db`. For *Drosophila melanogaster* use `org.Dm.eg.db`.
+
+```r
+BiocManager::install(c("GO.db", "org.Dm.eg.db"))
+```
+
+```sh
+Rscript --vanilla run.R --matrix data/report.pg_matrix.tsv --samples data/samples.tsv --contrasts data/contrasts.tsv --go-db org.Dm.eg.db --out results/fly_go
+```
+
+This option reads GO annotations and term names from the installed packages. The analysis uses gene symbols (`SYMBOL`) by default. For FlyBase gene IDs use `--go-keytype FLYBASE`. For human data labeled with Entrez gene IDs use `--go-db org.Hs.eg.db --go-keytype ENTREZID`. Set `--gene-column` if the gene IDs are in a nonstandard column. Match the species and ID type to the experiment. The package versions are recorded in `sessionInfo.txt`.
+
+GO results use `GO_BP`, `GO_CC` and `GO_MF` collections and include ancestor terms from the organism annotation package. Use `--term-map` for frozen annotations, KEGG or custom collections. You can combine it with `--go-db` by using different collection names in the TSV. The synthetic quick start uses a small term map so it can run with only the core dependencies.
+
 ## Methods
 
 - **Filtering and QC**. Blank or nonfinite quantities and Spectronaut `Filtered` values are missing. For linear input, zero and negative quantities are also missing. The workflow preserves missing values. If an accession column is present (`Protein.Group`, `PG.ProteinAccessions`, `accessions` or `--accession-column`), features composed entirely of accessions beginning with `REV__`, `CON__`, `DECOY_` or `cRAP-` are excluded. QC includes detection counts, missing fractions, pairwise correlations with shared-feature counts and PCA on complete variable features.

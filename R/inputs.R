@@ -3,7 +3,7 @@ parse_args <- function(args) {
     matrix = NULL, samples = NULL, contrasts = NULL, out = NULL,
     id_column = NULL, gene_column = NULL, accession_column = NULL,
     scale = "linear", normalization = "none", alpha = "0.05", min_log2fc = "1",
-    term_map = NULL, min_term_size = "10"
+    term_map = NULL, go_db = NULL, go_keytype = NULL, min_term_size = "10"
   )
   required <- c("matrix", "samples", "contrasts", "out")
   if (length(args) %% 2L) stop("Supply a value for every option. See --help.", call. = FALSE)
@@ -21,6 +21,15 @@ parse_args <- function(args) {
   options[keys] <- as.list(values)
   if (any(vapply(options[required], is.null, logical(1)))) {
     stop("--matrix, --samples, --contrasts and --out are required.", call. = FALSE)
+  }
+  if (is.null(options$go_db) && !is.null(options$go_keytype)) {
+    stop("--go-keytype requires --go-db.", call. = FALSE)
+  }
+  if (!is.null(options$go_db)) {
+    if (!grepl("^[A-Za-z][A-Za-z0-9.]*$", options$go_db)) {
+      stop("--go-db must name an installed R annotation package.", call. = FALSE)
+    }
+    if (is.null(options$go_keytype)) options$go_keytype <- "SYMBOL"
   }
   options$scale <- match.arg(options$scale, c("linear", "log2"))
   options$normalization <- match.arg(options$normalization, c("none", "median-common"))

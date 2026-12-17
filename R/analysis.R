@@ -111,13 +111,17 @@ mark_significance <- function(analyses, config) {
   analyses
 }
 
-enrich_terms <- function(result, terms, config) {
+single_gene_ids <- function(genes) {
   # Group labels with multiple distinct genes are left out of the gene-level universe.
-  gene <- vapply(strsplit(result$gene_id, ";", fixed = TRUE), function(tokens) {
+  vapply(strsplit(genes, ";", fixed = TRUE), function(tokens) {
     tokens <- unique(trimws(tokens))
-    tokens <- tokens[nzchar(tokens) & !toupper(tokens) %in% c("NA", "N/A", "NULL")]
+    tokens <- tokens[!is.na(tokens) & nzchar(tokens) & !toupper(tokens) %in% c("NA", "N/A", "NULL")]
     if (length(tokens) == 1L) tokens else ""
   }, character(1))
+}
+
+enrich_terms <- function(result, terms, config) {
+  gene <- single_gene_ids(result$gene_id)
   mapping <- data.frame(feature_id = result$feature_id, input_genes = result$gene_id,
                         mapped_gene = gene, tested = result$tested, significant = result$significant)
   all <- list()
